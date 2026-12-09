@@ -1,33 +1,11 @@
-/*
- * ============================================================================
- *  Digital Payment Record System   (Project 292, DCSE0151 - C Programming)
- *  SDG 8 (Decent Work and Economic Growth) / SDG 9 (Industry, Innovation
- *  and Infrastructure)
- *
- *  ACADEMIC SIMULATION ONLY.  No real payment, UPI, card, bank or network
- *  service is used.  The program only keeps RECORDS of simulated payments.
- *
- *  WALLET BALANCE RULE (used everywhere, documented once here):
- *    - The simulated wallet starts with INITIAL_WALLET_BALANCE.
- *    - Only payments whose method is "Digital Wallet" AND whose status is
- *      "Successful" reduce the wallet balance.
- *    - UPI / Debit Card payments and ALL failed payments never change it.
- *    - The balance is never stored.  It is CALCULATED from the transaction
- *      history each time it is needed, so displaying, searching or loading
- *      records can never deduct money a second time.
- *
- *  Build:  gcc -std=c11 -Wall -Wextra -pedantic -o dprs digital_payment_records.c
- *  Run  :  ./dprs
- * ============================================================================
- */
 
-#include <stdio.h>    /* printf, fgets, fopen, fseek, ftell, rewind ...   */
-#include <stdlib.h>   /* malloc, calloc, realloc, free, strtol, strtod    */
-#include <string.h>   /* strlen, strcmp, strstr, strspn, snprintf helpers */
-#include <ctype.h>    /* isdigit, isalnum, isprint, tolower               */
-#include <math.h>     /* isfinite                                         */
-#include <time.h>     /* time, localtime, strftime (default date/time)    */
-#include <errno.h>    /* errno, ENOENT (missing-file detection)           */
+#include <stdio.h>    
+#include <stdlib.h>   
+#include <string.h>   
+#include <ctype.h>    
+#include <math.h>     
+#include <time.h>     
+#include <errno.h>    
 
 /* ---------------------------- constants --------------------------------- */
 #define ID_LEN               16      /* 15 characters + '\0'               */
@@ -46,13 +24,11 @@
 #define TABLE_WIDTH  98
 #define MONEY_EPS    0.005           /* tolerance for comparing money      */
 
-/* ------------------- user-defined data types (Module 4) ----------------- */
 
-/* enum: a named set of fixed choices instead of "magic numbers" */
 typedef enum {
-    METHOD_UPI        = 1,   /* simulated UPI                */
-    METHOD_DEBIT_CARD = 2,   /* simulated debit card         */
-    METHOD_WALLET     = 3    /* simulated digital wallet     */
+    METHOD_UPI        = 1,   
+    METHOD_DEBIT_CARD = 2,   
+    METHOD_WALLET     = 3    
 } PaymentMethod;
 
 typedef enum {
@@ -60,16 +36,11 @@ typedef enum {
     STATUS_FAILED  = 2
 } TxnStatus;
 
-/*
- * union: all members share the SAME memory, so only ONE is meaningful at a
- * time.  A payment uses exactly one method, so it needs exactly one kind of
- * reference.  (A struct would reserve memory for all three at once.)
- * Which member is "active" is decided by PaymentMethod.
- */
+
 typedef union {
-    char upiId[33];        /* when method == METHOD_UPI        e.g. asha@bank */
-    char cardLast4[5];     /* when method == METHOD_DEBIT_CARD e.g. 4821      */
-    char walletId[17];     /* when method == METHOD_WALLET     e.g. W1001     */
+    char upiId[33];       
+    char cardLast4[5];     
+    char walletId[17];    
 } PaymentRef;
 
 /* struct: one payment record */
